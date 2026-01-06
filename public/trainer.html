@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainer Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-chalkboard-teacher"></i> Trainer Portal</h1>
+            <div>
+                <span id="trainerNameHeader" class="text-muted" style="margin-right:10px;"></span>
+                <button id="logoutBtn" class="btn">Logout</button>
+            </div>
+        </header>
+
+        <nav class="student-nav" style="margin-bottom:16px;">
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="overview"><i class="fas fa-house"></i><span>Overview</span></li>
+                <li class="nav-item" data-section="schedule"><i class="fas fa-calendar-alt"></i><span>My Schedule</span></li>
+                <li class="nav-item" data-section="courses"><i class="fas fa-book"></i><span>My Courses</span></li>
+                <li class="nav-item" data-section="students"><i class="fas fa-users"></i><span>Students</span></li>
+                <li class="nav-item" data-section="attendance"><i class="fas fa-clipboard-check"></i><span>Attendance</span></li>
+                <li class="nav-item" data-section="materials"><i class="fas fa-file-upload"></i><span>Materials</span></li>
+                <li class="nav-item" data-section="assignments"><i class="fas fa-tasks"></i><span>Assignments</span></li>
+                <li class="nav-item" data-section="messages"><i class="fas fa-bullhorn"></i><span>Messages</span></li>
+                <li class="nav-item" data-section="profile"><i class="fas fa-user"></i><span>Profile</span></li>
+            </ul>
+        </nav>
+
+        <main>
+            <!-- Overview -->
+            <section id="overview-section" class="content-section">
+                <section class="card">
+                    <h2>Welcome, <span id="trainerName"></span></h2>
+                    <p>Email: <span id="trainerEmail"></span></p>
+                    <p>Role: <strong>trainer</strong></p>
+                </section>
+                <section class="card">
+                    <div class="card-header" style="border-bottom:none;padding-bottom:0;">
+                        <h3>Overview</h3>
+                    </div>
+                    <div class="card-body" style="padding-top:10px;">
+                        <div class="timetable-summary" id="quickStats" style="margin-bottom:12px;"></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                            <div>
+                                <h4><i class="fas fa-forward"></i> Upcoming Classes</h4>
+                                <div id="upcomingClasses"></div>
+                            </div>
+                            <div>
+                                <h4><i class="fas fa-sun"></i> Today's Schedule</h4>
+                                <div id="todaySchedule"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Schedule -->
+            <section id="schedule-section" class="content-section" style="display:none;">
+                <section class="card">
+                    <div class="card-header" style="border-bottom:none;padding-bottom:0;">
+                        <h3>Your Schedule</h3>
+                    </div>
+                    <div class="card-body" style="padding-top:10px;">
+                        <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;">
+                            <label for="weekSelect">Week:</label>
+                            <select id="weekSelect" class="form-select" style="max-width:260px;"></select>
+                            <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                        </div>
+                        <div id="scheduleInfo" class="text-muted" style="margin-bottom:8px;"></div>
+                        <div class="table-responsive">
+                            <table id="timetable" class="timetable"></table>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Courses -->
+            <section id="courses-section" class="content-section" style="display:none;">
+                <section class="card">
+                    <div class="card-header" style="border-bottom:none;padding-bottom:0;">
+                        <h3>My Courses</h3>
+                    </div>
+                    <div class="card-body" style="padding-top:10px;">
+                        <div id="coursesList" class="courses-grid"></div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Students -->
+            <section id="students-section" class="content-section" style="display:none;">
+                <section class="card">
+                    <div class="card-header" style="border-bottom:none;padding-bottom:0;">
+                        <h3>Students</h3>
+                    </div>
+                    <div class="card-body" style="padding-top:10px;" id="studentsContent">
+                        <div class="text-muted">Loading students...</div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Attendance (placeholder) -->
+            <section id="attendance-section" class="content-section" style="display:none;">
+                <section class="card"><div class="card-body">
+                    <h3>Attendance</h3>
+                    <p class="text-muted">Mark daily attendance and view history. (Coming soon)</p>
+                </div></section>
+            </section>
+
+            <!-- Materials (placeholder) -->
+            <section id="materials-section" class="content-section" style="display:none;">
+                <section class="card"><div class="card-body">
+                    <h3>Study Materials</h3>
+                    <p class="text-muted">Upload and share notes/PDFs/slides. (Coming soon)</p>
+                </div></section>
+            </section>
+
+            <!-- Assignments (placeholder) -->
+            <section id="assignments-section" class="content-section" style="display:none;">
+                <section class="card"><div class="card-body">
+                    <h3>Assignments/Tests</h3>
+                    <p class="text-muted">Create assignments and check submissions. (Coming soon)</p>
+                </div></section>
+            </section>
+
+            <!-- Messages (placeholder) -->
+            <section id="messages-section" class="content-section" style="display:none;">
+                <section class="card"><div class="card-body">
+                    <h3>Messages/Announcements</h3>
+                    <p class="text-muted">Communicate with students and send batch announcements. (Coming soon)</p>
+                </div></section>
+            </section>
+
+            <!-- Profile -->
+            <section id="profile-section" class="content-section" style="display:none;">
+                <section class="card">
+                    <div class="card-header" style="border-bottom:none;padding-bottom:0;display:flex;justify-content:space-between;align-items:center;">
+                        <h3>Profile</h3>
+                        <div>
+                            <button id="editProfileBtn" class="btn btn-primary">Edit Profile</button>
+                            <button id="changePasswordBtn" class="btn btn-secondary" style="margin-left:10px;">Change Password</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding-top:10px;">
+                        <div id="profileContent">
+                            <div class="text-muted">Loading profile...</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay" style="display:none;">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Edit Profile</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <form id="editProfileForm">
+                    <div class="form-group">
+                        <label for="editFirstName">First Name</label>
+                        <input type="text" id="editFirstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLastName">Last Name</label>
+                        <input type="text" id="editLastName" name="lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Phone</label>
+                        <input type="tel" id="editPhone" name="phone">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+                <form id="changePasswordForm" style="display:none;">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" name="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" name="newPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelChangePwdBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="/trainer.js" defer></script>
+</body>
+</html>
